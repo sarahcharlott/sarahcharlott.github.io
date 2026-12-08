@@ -1,0 +1,79 @@
+title: Projet de recherche
+date: 06/012/2026 
+last-updated: 11/12/2026 
+author: Sarah Leitte
+#bibliography: ../../_bibliography/references.bib
+
+
+**Projet de recherche**
+
+## 1. Question de recherche et hypothèse 
+
+**Intéres de recherche** Je veux apprendre plus sur les types des conflicts et la violence contre femmes dans celles-ci.
+
+**brève revue de la littérature scientifique**
+Je commence par une petitie revue de la littérature scientifique pour dériver une hypothèse de recherche en lien avec ma question.
+
+I found an interesting scintific article on *Jstor* by experimenting with different searches for the Belt andRoad Initiative and conflicts.
+It's "Road to Peace or Bone of Contention? The Impact of the Belt and Road Initiative on Conflict States" by Abb, Pascal; Swaine, Robert; Jones, Ilya.
+
+After checking, that I want to cotinue working with this paper, I search for it in *Connected Papers* to find out if it's well cited and what sources it quotes itself. This way I can find out what research on this topic has already been made, what a new reaearch could contribute to the topic.
+
+Je vois que l'article est bien cité et cite beaucop des autres articles. Je me laisse faire une liste des articles et une visulatisation graphique.
+
+https://www.connectedpapers.com/main/eab73a8c839ce3b4451b6cdbc15f749ed3da9648/graph?utm_source=share_popup&utm_medium=copy_link&utm_campaign=share_graph
+
+![La graphique fait par Connected Papers] ("sarahcharlott.github.io/projet_session/connected_papers.png")
+
+Avec la fonction filtre je veux voir quels articles ont une pdf librement accesible.
+![La graphique fait par Connected Papers] ("sarahcharlott.github.io/projet_session/connected_papers2.png")
+
+*My research question is:*
+„Inwieweit dient Chinas Vorgehen im Jemen (Belt and Road Initiative, Hilfe, Diplomatie) vor allem dem Schutz eigener regionaler Interessen, und welchen Beitrag leistet es zum Frieden?“
+
+„Inwieweit dient Chinas Engagement im Jemen-Konflikt primär der Absicherung der maritimen Seidenstraße (BRI) und welche Grenzen zeigen sich bei seinem Beitrag zur regionalen Friedensstiftung?“
+
+My hypothesis is: China is interested solely in economic enrichment not in actual peace making.
+
+*Zotero*
+I go to the list that connected papers provided me with and open each document that interests me, I check that it really is accessable, read the Abstract and, if I'm still interested, save it directly in a new folder in *Zotero*.
+I find it helpful to put my sources in Zotero before using them, to make sure i can directly add a citation within my document, where I write down notes. This way, every used source will appear in my bibliography. If I decide to no longer use information from a source and therefor delete the citation, the article will automatically disappear from my bibliography. 
+With Zotero, my sources stay organised and my bibliography will update itself automatically.
+
+
+## 2. Collecte de données :
+
+   After having decided on my research question, I can start collecting data.
+
+   I use the database *Factiva* for my research. It is a very huge database, which I hope will be a good indicator for the reliability of my research. With a student's account that is connected to the Université Laval, the plattform allows me to download my research, once completed.
+   
+   I decide to search "noft(China) AND noft(Yemen) AND noft(investment)", to follow Chinese investments in Yemen.
+   I limit the search for the dates 2013-01-01 - 2026-12-06. I start in 2013 because the BRI was initiated in that year.
+   Also, I select that I only want to be shown "Dépêches d'agence de presse". Factivia provides me with 420 entries. I select them all and let Factivia export them in an excel table for me.
+
+## 3. Analyse et visualisation des données :
+   - Utilisez un outil pour analyser et/ou visualiser les données que vous avez collectées (ex. Excel, R, Python, Tableau, etc.).
+   - **Détaillez l'outil utilisé** et expliquez comment vous vous en êtes servi pour produire des résultats ou des visualisations.
+
+I open *R* in Positron to start visualizing my data.
+I use the document "telier: Visualisation graphique (cours 10, chapitre 7 du livre d'outils)" that is available in the Slack of our course as a reference for starting my document. 
+If Positron shows me warning or problem messages, I ask Claude how to find a solution.
+With the glimpse funnction, I observe my datasets and am curious to filter for : the years in which most authors wrote about the topic, the place: from which countries are my data? Does this bring a bias? Amd lastly, the titles would provide interesting material for a key word search: what aspects of Sino-Yemini relations were interesting to authors?
+
+## 4. Discussion :
+   - Ajoutez une section de discussion à la fin de votre projet.
+   - Dans cette discussion, expliquez vos choix d'outils en fonction **des valeurs, de la philosophie ou des besoins** qui ont guidé vos décisions.
+   -  Basez-vous, entre autres, sur les critères de sélection des outils vus en classe: l'accessibilité, l'existence d'une communauté d'utilisateurs, la popularité dans votre domaine, leur compatibilité avec d'autres outils, le besoin de transparence et la réplicabilité, et la capacité d'adaptabilité et de flexibilité des outils.
+
+*Jstor* is a non-profit plattform that collaborates with libraries worldwide to digitalize printed media and expand the acces to knowledge. The plattform offers many open-access and some low price options. 
+I like to use it because of being open access. Also it provides a huge base for quality scientific papers.
+
+*Connected Papers* 
+
+*Zotero*
+
+*Factiva*
+
+*R*
+
+*Claude*
