@@ -1,79 +1,239 @@
-title: Projet de recherche
-date: 06/012/2026 
-last-updated: 11/12/2026 
+---
+title: Research Project
+date: 12/06/2026 
+date-modified: 12/11/2026 
 author: Sarah Leitte
-#bibliography: ../../_bibliography/references.bib
+bibliography: bibliography_zotero.bib
+date-format: long
+lang: en
+code-block-border-left: true   # Bordure à gauche des blocs de code
+code-overflow: wrap             # Retour à la ligne automatique pour le code long
+format:
+  html:
+    css: style_projet/style.css
+    toc: true                    # Table des matières cliquable
+    toc-depth: 3                # Profondeur de la table des matières
+    toc-location: body           # Table des matières dans le document
+    number-sections: false        # Numérotation automatique des sections
+    theme: cosmo                 # Thème visuel (cosmo, flatly, journal, etc.)
+    code-fold: true              # Permet de cacher/afficher le code
+    code-tools: true             # Ajoute des outils pour manipuler le code
+    embed-resources: true        # Un seul fichier HTML, images comprises (dépôt sur Brio)
+  pdf:
+    toc: true                    # Table des matières
+    number-sections: false        # Numérotation des sections
+    colorlinks: true             # Liens en couleur
+    geometry:                    # Marges du document
+      - margin=2.5cm
+    papersize: letter            # Format lettre (ou a4 pour format européen)
+    highlight-style: tango       # Style de coloration pour le code
+    code-block-bg: true          # Fond gris pour les blocs de code
+    keep-tex: true               # Garde le fichier .tex intermédiaire (utile pour déboguer)
+    include-in-header:           # Options LaTeX pour gérer le code long
+      text: |
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)   
+library(readxl)
+```
 
 
-**Projet de recherche**
+# 1. Introduction
 
-## 1. Question de recherche et hypothèse 
+## 1.1 Research interest
 
-**Intéres de recherche** Je veux apprendre plus sur les types des conflicts et la violence contre femmes dans celles-ci.
+Inaugurated in 2013 the Chinese Belt and Road Initiative (BRI) has come to manifest itself as one of the greatest infrastructure projects seen until today, spanning 150 countries and almost all the world’s continents. Yet it remains in part a much-discussed mystery, still sparking many questions mainly about the motives of the country beneath it, the Peoples Republic of China. 
+Its years of engagement have shown that contrary to Western countries and its institutions like the World Bank, China is not afraid to incorporate countries in conflict into its BRI [@abb_road_2021]. 
+Overall, Chinese Investment can be interpreted by its "foot in the door policy”, meaning the creation of strategic long term partnerships with countries in conflict. Further, projects in developping countries will always in some part contribute to Chinese economy in its employing Chinese companies and workers [@bu_chinese_2015]. This suggests that there are always economic interests in the investments. Given this, this paper wishes to explore if peacemaking is an additional goal of China or it is solely economic.
 
-**brève revue de la littérature scientifique**
-Je commence par une petitie revue de la littérature scientifique pour dériver une hypothèse de recherche en lien avec ma question.
+Yemen was chosen for this research because it combines both requests of interest with it being longterm partner of China, having first signed up to the BRI in 2013 (and formally integrated in 2018) and also being in conflict with an ongoing civil war against the Houthis.
+The *research question* that will be answered therefore is: "To what extent does China’s approach in Yemen, more specifically its Belt and Road Initiative, serve primarilyto protect its own regional interests, and what contribution does it make to peace?""
+The author's *hypothesis* is that China is interested solely in economic enrichment not in actual peace making.
 
-I found an interesting scintific article on *Jstor* by experimenting with different searches for the Belt andRoad Initiative and conflicts.
-It's "Road to Peace or Bone of Contention? The Impact of the Belt and Road Initiative on Conflict States" by Abb, Pascal; Swaine, Robert; Jones, Ilya.
+First, the tools used for the research of theory will be explained.
+Then the methodology will be presented, including the collection of data and the tools. Then the data will be analysed and visualized, again highliting the digital tools used in the process. The results will be briefly analysed with the theory. Finally, all used tools during the research will be evaluated and discussed, followed by a brief conclusion of the project.
 
-After checking, that I want to cotinue working with this paper, I search for it in *Connected Papers* to find out if it's well cited and what sources it quotes itself. This way I can find out what research on this topic has already been made, what a new reaearch could contribute to the topic.
+## 1.2 Tools
 
-Je vois que l'article est bien cité et cite beaucop des autres articles. Je me laisse faire une liste des articles et une visulatisation graphique.
+**Jstor** was used for an initial research, experimenting with different searches for the Belt and Road Initiative and conflicts.
+The scientific article "Road to Peace or Bone of Contention? The Impact of the Belt and Road Initiative on Conflict States" by Abb, Pascal; Swaine, Robert; Jones, Ilya was chosen for the further progress.
+After an initial read through, **Connected Papers** was used to find out if said article is well cited and what sources it quotes itself. This way it can be estimated what research on this topic has already been made and what a new reaearch could contribute to the topic.
+Following Graphic was made by Connected Papers to visualise its relation to other articles on the topic.
 
-https://www.connectedpapers.com/main/eab73a8c839ce3b4451b6cdbc15f749ed3da9648/graph?utm_source=share_popup&utm_medium=copy_link&utm_campaign=share_graph
+::: {#fig-cp layout-ncol=2}
 
-![La graphique fait par Connected Papers] ("sarahcharlott.github.io/projet_session/connected_papers.png")
+![The graphic made by Connected Papers](pictures/connected_papers.png){#fig-cp1}
 
-Avec la fonction filtre je veux voir quels articles ont une pdf librement accesible.
-![La graphique fait par Connected Papers] ("sarahcharlott.github.io/projet_session/connected_papers2.png")
+![The graphic highlighting accessible sources](pictures/connected_papers2.png){#fig-cp2}
 
-*My research question is:*
-„Inwieweit dient Chinas Vorgehen im Jemen (Belt and Road Initiative, Hilfe, Diplomatie) vor allem dem Schutz eigener regionaler Interessen, und welchen Beitrag leistet es zum Frieden?“
+Connected Papers graphs of the literature
+:::
 
-„Inwieweit dient Chinas Engagement im Jemen-Konflikt primär der Absicherung der maritimen Seidenstraße (BRI) und welche Grenzen zeigen sich bei seinem Beitrag zur regionalen Friedensstiftung?“
+The list that Connected Papers provided is used for the further collection of sources for the theory part. After checking accessability and relevance to the research, they can be saved directly in a new folder in **Zotero**.
+It is helpful to put all relevant sources in Zotero before using them, to make sure they may directly be added as citation within the working document. This way, every used source, if used in the citation will appear in the bibliography. 
+With Zotero, alls sources stay organised and the bibliography will update itself automatically.
 
-My hypothesis is: China is interested solely in economic enrichment not in actual peace making.
+# 2. Methodology and data collection
 
-*Zotero*
-I go to the list that connected papers provided me with and open each document that interests me, I check that it really is accessable, read the Abstract and, if I'm still interested, save it directly in a new folder in *Zotero*.
-I find it helpful to put my sources in Zotero before using them, to make sure i can directly add a citation within my document, where I write down notes. This way, every used source will appear in my bibliography. If I decide to no longer use information from a source and therefor delete the citation, the article will automatically disappear from my bibliography. 
-With Zotero, my sources stay organised and my bibliography will update itself automatically.
+After having defined the research question, now the data will be collected for the dataset.
+
+After considering the literature, the Chinese Global Investment tracker seems pertinent. As this dataset is not openly accesible, I decide (after consulting Claude and online research) to use the set **Aiddata**. Criteria for this choice are presented in the discussion in chapter 5.  
+I wish to filter it for the intents and sectors of Chinese investment in Yemen, and then interpret the results with the literature.
+
+# 3. Analysis and visualisation of data :
+
+The coding language **R** was used as a tool in Positron for analysis and visualization of the colected data. For a detailed explanation of the visualisation see the folder "projet_session/code". 
+As I am new to R, I used **Claude** to discuss about problem messages of my data or to verify next steps. To make the research replicable, every meanigful changes that were added because of it where documented in "projet_session/code." However, not every warning/problem message that Claude helped identify where added, common problems, that are not commented, were e.g. the missing of "".
+
+## 3.1 Findings from the data
+In this section, the process of working with the Aiddataset in R will be summarized.
+
+The dataset includes 20,985 investments by China in the world. 
+Yemen's share of received Chinese investment within the Middle East is 89 out of 651.
 
 
-## 2. Collecte de données :
+:::: {.columns}
 
-   After having decided on my research question, I can start collecting data.
+::: {.column width="40%"}
+```{r}
+#| label: fig-yemen-intent
+#| fig-cap: "Number of Chinese Investment in Developpment according to Intent  (AidData GCDF 3.0)"
+#| fig-alt: "Horizontal bar chart: Number of Chinese projects in Yemen according to Intent"
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-width: 6
+#| fig-height: 4
 
-   I use the database *Factiva* for my research. It is a very huge database, which I hope will be a good indicator for the reliability of my research. With a student's account that is connected to the Université Laval, the plattform allows me to download my research, once completed.
+dd <- read_excel("donnees/Aiddata/AidData.xlsx", sheet = "GCDF_3.0")
+
+Yemen <- dd %>%
+  filter(Recipient == "Yemen")
+
+Yemen$Intent <- factor(Yemen$`Intent`, 
+                       levels= sort(unique(Yemen$`Intent`), decreasing=TRUE))
+
+ggplot(Yemen, aes(y = `Intent`)) + geom_bar(fill="lightblue")
+```
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="55%"}
+That when filtering for Intents, "developpment" came out as leading is not surprising, regarding that the dataset comes from a research lab focused on development. Further classification within the category "developpment" would have been useful for this research aims.
+:::
+
+::::
+
+More interesting to answering the research question where therefor the Sectors of Chinese Investment in Yemen.
+
+```{r}
+#| label: fig-yemen-sectors
+#| fig-cap: "Number of Chinese Investment in Developpment according to sector  (AidData GCDF 3.0)"
+#| fig-alt: "Horizontal bar chart: Number of Chinese projects in Yemen according to sector"
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 6
+
+dd <- read_excel("donnees/Aiddata/AidData.xlsx", sheet = "GCDF_3.0")
+
+Yemen <- dd %>%
+  filter(Recipient == "Yemen")
+
+Yemen$`Sector Name` <- factor(Yemen$`Sector Name`,
+                              levels = sort(unique(Yemen$`Sector Name`), decreasing = TRUE))
+
+ggplot(Yemen, aes(y = `Sector Name`, fill=`Sector Name`)) + geom_bar() +
+  theme(legend.position = "none")
+```
+
+The dataset includes 12 different sectors of Chinese investment in Yemen and one relevant chunk of unclassified projects (18 out of 89). Out of the 12 projects, there is one labled "other multisector", making it as well not coherently fit into one category. The "other social infrastructre and services" is also not as clear, but can be evaluated. This leaves 11 relevant and interpretable categories, which span 79 % (70 out of 89) of the data.
+
+## 3.2 Theoretical analysis of the Data
+After having visualized the data in *R*, now the literature will be consulted again for its interpretation.
+
+All in all, Chinese investment in Yemen is quite diverse but biases can be seen. As the graph represents @fig-yemen-sectors, the main focus remains with emergency reponse and health, in other words more responsive than proactive engagement, which aligns with Chinese noninterference policy [@bu_chinese_2015].
+However, we also observe a notable investment in *education* (9 out of 89) as well as *government and civil society* (10 out og 89), which can be interpreted as an effort to strenghten Yemen's agency.
+That Chinese action to debt is so relatively little might, however, indicate an absence of interest for the country's stability and sovereignty [@carmody_debt_2022].
+Lastly, it should be noted that many investments (18 of 89) remain unallocated/unspecified, which skews the findings of the research. 
+
+# 4. Conclusion 
+
+Overall, responsive rather than active measures overweigh and no deeper commitment to removing debt has been made. This indicates that economic interests do indeed overweigh. 
+All in all, however, the hypothesis of this paper was rejected. The findings imply a commitment from China that reaches deeper than *just* economic interests. Notably the relevant investments in education as well as government and civil society indicate a more structural and long term interest in the country's stability.
+It has to be considered that a great part of investments remain unclassified and the analysis remains rather superficial due to the extend of this research and the great amount of variables to be considered regarding the topic.
+
+# 5. Discussion :
    
-   I decide to search "noft(China) AND noft(Yemen) AND noft(investment)", to follow Chinese investments in Yemen.
-   I limit the search for the dates 2013-01-01 - 2026-12-06. I start in 2013 because the BRI was initiated in that year.
-   Also, I select that I only want to be shown "Dépêches d'agence de presse". Factivia provides me with 420 entries. I select them all and let Factivia export them in an excel table for me.
+In this section, I want to discuss my choice of tools used in all steps of this research project.
+The focus criteria for my choice where *the values behind the tools, their philosophy and what needs they respond to*. 
+In detail this means, the tools' accessibility, the existence of a user community, popularity within my study field, compatibility with other tools, transparency and replicability, as well as the capacity to adapt and flexibility.
 
-## 3. Analyse et visualisation des données :
-   - Utilisez un outil pour analyser et/ou visualiser les données que vous avez collectées (ex. Excel, R, Python, Tableau, etc.).
-   - **Détaillez l'outil utilisé** et expliquez comment vous vous en êtes servi pour produire des résultats ou des visualisations.
+**Jstor** is a non-profit plattform that collaborates with libraries worldwide to digitalize printed media and expand the acces to knowledge. The plattform offers  open-access as well as low price options and can easily be accesed through institutional login. 
+In this project it was used because of being easily accesible with no extra costs (for students), which again is reason for its large user community. Especially across the humanities and social sciences, Jstor provides a huge base for quality scientific papers, providing reliable and peer-reviewed sources.
+In terms of compatibility, citations can easily be exported to Zotero or downloaded as pdf.
 
-I open *R* in Positron to start visualizing my data.
-I use the document "telier: Visualisation graphique (cours 10, chapitre 7 du livre d'outils)" that is available in the Slack of our course as a reference for starting my document. 
-If Positron shows me warning or problem messages, I ask Claude how to find a solution.
-With the glimpse funnction, I observe my datasets and am curious to filter for : the years in which most authors wrote about the topic, the place: from which countries are my data? Does this bring a bias? Amd lastly, the titles would provide interesting material for a key word search: what aspects of Sino-Yemini relations were interesting to authors?
+**Connected Papers** is quite popular for literature reviews and for finding related papers of one initial paper. The visualisation is a good way to discover papers that are related to the topic and harder to find by keyword search. 
+Connected Papers is based on Semantic Scholar data, with the possibility to export references e.g. with Zotero.
+It is freely accesible but with a very limited number of graphs per month. While the number of citations can be viewed for as many articles as possible, the visualization function itself is in the free version limited to three graphs a month. Therefor it is less a tool to experiment with graphs, but more to visualize when already decided. 
+Connected papers is a closed tool, whose results can change, especially when its database updates, which makes it recommandable  rather for an initial exploration and visualization of the research topic.
 
-## 4. Discussion :
-   - Ajoutez une section de discussion à la fin de votre projet.
-   - Dans cette discussion, expliquez vos choix d'outils en fonction **des valeurs, de la philosophie ou des besoins** qui ont guidé vos décisions.
-   -  Basez-vous, entre autres, sur les critères de sélection des outils vus en classe: l'accessibilité, l'existence d'une communauté d'utilisateurs, la popularité dans votre domaine, leur compatibilité avec d'autres outils, le besoin de transparence et la réplicabilité, et la capacité d'adaptabilité et de flexibilité des outils.
+**Zotero** is a free and open source tool for the management of scientific references, fullfilling the criteria of accessability as well transparency. It offers a paid option for even more cloud storage. Zotero is quite flexible, offering tags, collections, notes, PDF annotation and group libraries for collaboration.
+Zotero has gathered a large and active community with many tutorials openly available.
+It offers plugins that make it compatible with tools like Word but sources and bibliographies can also be exported and then used.
 
-*Jstor* is a non-profit plattform that collaborates with libraries worldwide to digitalize printed media and expand the acces to knowledge. The plattform offers many open-access and some low price options. 
-I like to use it because of being open access. Also it provides a huge base for quality scientific papers.
+**Aiddata** is a development research lab, hosted by the University of Virginia.
+"AidData's Global Chinese Development Finance Dataset, Version 3.0" is openly accessible as a zip folder, which includes the data as an Excel file, making it easily readable for programms like R. It is further integrated into the University of Virginia and its "William & Mary" institution and quoted by other Universities and Journals, indicating a significant user community and popularity. The set of data itself appears to be very flexible because of its many categories and variables. Its open science approach, published at Github, using of TUFF 3.0 method, makes it trustworthy and transparent.  
 
-*Connected Papers* 
+Being free and open source, **R** is a very flexible tool for data visualization. Especially after having used Datawrapper for my Capsule, I can clearyly see that R is in many ways more flexible and adaptable to datasets. However, it requires some basic knowledge of coding and I could definitely see where my research was limited by my capactiy.  
+If time is invested, there is a very large community for accessible learning, including CRAN, forums and tutorials such as datacamp, which explain the various packages that exist for almost every task.
+It integrates with Quarto, Git, Python as well as various other data formats.
+If scripted well, analyses can be followed step by step and verified by others.
 
-*Zotero*
+**Claude Sonnet 5.5, made by Anthropic** is an open AI with the possibility of paid plans for extended use. It is easily accessible through diverse languages and does not require any knowledge in coding.
+It has a growing user community for writing, coding, analysis and more.
+It is highly comatible with other tools, as different formats like pdfs, png, excel and more can be uploaded into Claude, who then can help explaining problems and discuss possible next steps. In this project Claude aided with R to explain error messages or improve the visualization, as documeted.
+Claude is extremely flexible but its outputs, including its references, need to be verified. Also with Claude being a closed mode, answers vary between runs. This is why prompts and outputs should be understood before copying them and for a scientific use, every step should be well documented.
 
-*Factiva*
+# 6. Bibliography
+::: {#refs}
+:::
 
-*R*
+## Dataset
+Custer, S., Dreher, A., Elston, T.B., Escobar, B., Fedorochko, R., Fuchs, A., Ghose, S., Lin, J., Malik, A., Parks, B.C., Solomon, K., Strange, A., Tierney, M.J., Vlasto, L., Walsh, K., Wang, F., Zaleski, L., and Zhang, S. 2023. Tracking Chinese Development Finance: An Application of AidData’s TUFF 3.0 Methodology. Williamsburg, VA: AidData at William & Mary.
 
-*Claude*
+# 7. Annexe: First attempt
+
+## Note {.unlisted}
+The Annexe is not fully developped and just contains the first dataset I used, which I realized did not provide me with the results I was looking for (at least not with my set of skills in R).
+It Contains cropped parts of chapters 2, 3 and 4.
+
+## Data Collection {.unlisted}
+I use the database Factiva for my research, which redirects me to **ProQuest**. It is a very huge database, which is a good indicator for the reliability of my research. With a student's account that is connected to the Université Laval, the plattform allows me to download my research, once completed. 
+I decide to search "China AND Yemen AND investment", to follow Chinese investments in Yemen.
+I limit the search for the dates 2013-01-01 - 2026-12-06. I start in 2013 because the BRI was initiated in that year.
+Also, I select that I only want to be shown "Dépêches d'agence de presse". ProQuest provides me with 420 entries. I select them all and let ProQuest export them in an excel table for me.
+
+## Problems with the chosen dataset {.unlisted}
+The biggest problem is my lacking skills in R for conducting key word searches, especially in pdf formats, as the articles' abstract were only included in the pdf, not in the excel version provided by ProQuest. Claude offered me various options of conducting the research but I was not able to verify each step in the limited time of the project.
+Additionally, as seen regarding the data, they were not able to answer my research question and hipothesis, which I did not which to change and impact the *integrity* of the research. First not all articles were necessarily about Chinas investment in Yemen but might connect these words differently. Second all articles were from a Western perspective, biasing research.
+
+## Analysis and visulatisation {.unlisted}
+The data were analysed and visualised in **R**.
+With the glimpse funnction, I observe my datasets and am curious to filter for : the years in which most authors wrote about the topic, the place: from which countries are my data? Does this bring a bias? And lastly, the titles would provide interesting material for a key word search: what aspects of Sino-Yemini relations were interesting to authors?
+For more details see `projet_session/attempt_1`.
+
+## Discussion {.unlisted}
+**ProQuest** is a commercial plattform, available through a library subscription, which is usually given for university students.
+It is quite popular and its vast datasets can be used for academic as well as university papers, providing newspaper archives and historical databases.
+Datasets can be exported to Zotero and other reference managers or, if more extensive, downloaded as excel and pdf.
+It is based on proprietary search algorithms and licensed content, making it not completely transparent. ProQuest offers a strong advanced search and filters.

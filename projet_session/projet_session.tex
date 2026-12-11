@@ -1,0 +1,622 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  english,
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\makeatother
+\makeatletter
+\@ifundefined{shadecolor}{\definecolor{shadecolor}{rgb}{.97, .97, .97}}{}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[borderline west={3pt}{0pt}{shadecolor}, boxrule=0pt, breakable, enhanced, frame hidden, interior hidden, sharp corners]}{\end{tcolorbox}}\fi
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Research Project},
+  pdfauthor={Sarah Leitte},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Research Project}
+\author{Sarah Leitte}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\section{1. Introduction}\label{introduction}
+
+\subsection{1.1 Research interest}\label{research-interest}
+
+Inaugurated in 2013 the Chinese Belt and Road Initiative (BRI) has come
+to manifest itself as one of the greatest infrastructure projects seen
+until today, spanning 150 countries and almost all the world's
+continents. Yet it remains in part a much-discussed mystery, still
+sparking many questions mainly about the motives of the country beneath
+it, the Peoples Republic of China. Its years of engagement have shown
+that contrary to Western countries and its institutions like the World
+Bank, China is not afraid to incorporate countries in conflict into its
+BRI (Abb et al. 2021). Overall, Chinese Investment can be interpreted by
+its ``foot in the door policy'', meaning the creation of strategic long
+term partnerships with countries in conflict. Further, projects in
+developping countries will always in some part contribute to Chinese
+economy in its employing Chinese companies and workers (Bu 2015). This
+suggests that there are always economic interests in the investments.
+Given this, this paper wishes to explore if peacemaking is an additional
+goal of China or it is solely economic.
+
+Yemen was chosen for this research because it combines both requests of
+interest with it being longterm partner of China, having first signed up
+to the BRI in 2013 (and formally integrated in 2018) and also being in
+conflict with an ongoing civil war against the Houthis. The
+\emph{research question} that will be answered therefore is: ``To what
+extent does China's approach in Yemen, more specifically its Belt and
+Road Initiative, serve primarilyto protect its own regional interests,
+and what contribution does it make to peace?''\,'' The author's
+\emph{hypothesis} is that China is interested solely in economic
+enrichment not in actual peace making.
+
+First, the tools used for the research of theory will be explained. Then
+the methodology will be presented, including the collection of data and
+the tools. Then the data will be analysed and visualized, again
+highliting the digital tools used in the process. The results will be
+briefly analysed with the theory. Finally, all used tools during the
+research will be evaluated and discussed, followed by a brief conclusion
+of the project.
+
+\subsection{1.2 Tools}\label{tools}
+
+\textbf{Jstor} was used for an initial research, experimenting with
+different searches for the Belt and Road Initiative and conflicts. The
+scientific article ``Road to Peace or Bone of Contention? The Impact of
+the Belt and Road Initiative on Conflict States'' by Abb, Pascal;
+Swaine, Robert; Jones, Ilya was chosen for the further progress. After
+an initial read through, \textbf{Connected Papers} was used to find out
+if said article is well cited and what sources it quotes itself. This
+way it can be estimated what research on this topic has already been
+made and what a new reaearch could contribute to the topic. Following
+Graphic was made by Connected Papers to visualise its relation to other
+articles on the topic.
+
+\begin{figure}
+
+\begin{minipage}[t]{0.50\linewidth}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{pictures/connected_papers.png}}
+
+}
+
+\subcaption{\label{fig-cp1}The graphic made by Connected Papers}
+
+\end{minipage}%
+%
+\begin{minipage}[t]{0.50\linewidth}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{pictures/connected_papers2.png}}
+
+}
+
+\subcaption{\label{fig-cp2}The graphic highlighting accessible sources}
+
+\end{minipage}%
+
+\caption{\label{fig-cp}Connected Papers graphs of the literature}
+
+\end{figure}%
+
+The list that Connected Papers provided is used for the further
+collection of sources for the theory part. After checking accessability
+and relevance to the research, they can be saved directly in a new
+folder in \textbf{Zotero}. It is helpful to put all relevant sources in
+Zotero before using them, to make sure they may directly be added as
+citation within the working document. This way, every used source, if
+used in the citation will appear in the bibliography. With Zotero, alls
+sources stay organised and the bibliography will update itself
+automatically.
+
+\section{2. Methodology and data
+collection}\label{methodology-and-data-collection}
+
+After having defined the research question, now the data will be
+collected for the dataset.
+
+After considering the literature, the Chinese Global Investment tracker
+seems pertinent. As this dataset is not openly accesible, I decide
+(after consulting Claude and online research) to use the set
+\textbf{Aiddata}. Criteria for this choice are presented in the
+discussion in chapter 5.\\
+I wish to filter it for the intents and sectors of Chinese investment in
+Yemen, and then interpret the results with the literature.
+
+\section{3. Analysis and visualisation of data
+:}\label{analysis-and-visualisation-of-data}
+
+The coding language \textbf{R} was used as a tool in Positron for
+analysis and visualization of the colected data. For a detailed
+explanation of the visualisation see the folder
+``projet\_session/code''. As I am new to R, I used \textbf{Claude} to
+discuss about problem messages of my data or to verify next steps. To
+make the research replicable, every meanigful changes that were added
+because of it where documented in ``projet\_session/code.'' However, not
+every warning/problem message that Claude helped identify where added,
+common problems, that are not commented, were e.g.~the missing of
+``\,``.
+
+\subsection{3.1 Findings from the data}\label{findings-from-the-data}
+
+In this section, the process of working with the Aiddataset in R will be
+summarized.
+
+The dataset includes 20,985 investments by China in the world. Yemen's
+share of received Chinese investment within the Middle East is 89 out of
+651.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Horizontal bar chart: Number of Chinese projects in Yemen according to Intent}]{projet_session_files/figure-pdf/fig-yemen-intent-1.pdf}}
+
+}
+
+\caption{\label{fig-yemen-intent}Number of Chinese Investment in
+Developpment according to Intent (AidData GCDF 3.0)}
+
+\end{figure}%
+
+That when filtering for Intents, ``developpment'' came out as leading is
+not surprising, regarding that the dataset comes from a research lab
+focused on development. Further classification within the category
+``developpment'' would have been useful for this research aims.
+
+More interesting to answering the research question where therefor the
+Sectors of Chinese Investment in Yemen.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Horizontal bar chart: Number of Chinese projects in Yemen according to sector}]{projet_session_files/figure-pdf/fig-yemen-sectors-1.pdf}}
+
+}
+
+\caption{\label{fig-yemen-sectors}Number of Chinese Investment in
+Developpment according to sector (AidData GCDF 3.0)}
+
+\end{figure}%
+
+The dataset includes 12 different sectors of Chinese investment in Yemen
+and one relevant chunk of unclassified projects (18 out of 89). Out of
+the 12 projects, there is one labled ``other multisector'', making it as
+well not coherently fit into one category. The ``other social
+infrastructre and services'' is also not as clear, but can be evaluated.
+This leaves 11 relevant and interpretable categories, which span 79 \%
+(70 out of 89) of the data.
+
+\subsection{3.2 Theoretical analysis of the
+Data}\label{theoretical-analysis-of-the-data}
+
+After having visualized the data in \emph{R}, now the literature will be
+consulted again for its interpretation.
+
+All in all, Chinese investment in Yemen is quite diverse but biases can
+be seen. As the graph represents Figure~\ref{fig-yemen-sectors}, the
+main focus remains with emergency reponse and health, in other words
+more responsive than proactive engagement, which aligns with Chinese
+noninterference policy (Bu 2015). However, we also observe a notable
+investment in \emph{education} (9 out of 89) as well as \emph{government
+and civil society} (10 out og 89), which can be interpreted as an effort
+to strenghten Yemen's agency. That Chinese action to debt is so
+relatively little might, however, indicate an absence of interest for
+the country's stability and sovereignty (Carmody et al. 2022). Lastly,
+it should be noted that many investments (18 of 89) remain
+unallocated/unspecified, which skews the findings of the research.
+
+\section{4. Conclusion}\label{conclusion}
+
+Overall, responsive rather than active measures overweigh and no deeper
+commitment to removing debt has been made. This indicates that economic
+interests do indeed overweigh. All in all, however, the hypothesis of
+this paper was rejected. The findings imply a commitment from China that
+reaches deeper than \emph{just} economic interests. Notably the relevant
+investments in education as well as government and civil society
+indicate a more structural and long term interest in the country's
+stability. It has to be considered that a great part of investments
+remain unclassified and the analysis remains rather superficial due to
+the extend of this research and the great amount of variables to be
+considered regarding the topic.
+
+\section{5. Discussion :}\label{discussion}
+
+In this section, I want to discuss my choice of tools used in all steps
+of this research project. The focus criteria for my choice where
+\emph{the values behind the tools, their philosophy and what needs they
+respond to}. In detail this means, the tools' accessibility, the
+existence of a user community, popularity within my study field,
+compatibility with other tools, transparency and replicability, as well
+as the capacity to adapt and flexibility.
+
+\textbf{Jstor} is a non-profit plattform that collaborates with
+libraries worldwide to digitalize printed media and expand the acces to
+knowledge. The plattform offers open-access as well as low price options
+and can easily be accesed through institutional login. In this project
+it was used because of being easily accesible with no extra costs (for
+students), which again is reason for its large user community.
+Especially across the humanities and social sciences, Jstor provides a
+huge base for quality scientific papers, providing reliable and
+peer-reviewed sources. In terms of compatibility, citations can easily
+be exported to Zotero or downloaded as pdf.
+
+\textbf{Connected Papers} is quite popular for literature reviews and
+for finding related papers of one initial paper. The visualisation is a
+good way to discover papers that are related to the topic and harder to
+find by keyword search. Connected Papers is based on Semantic Scholar
+data, with the possibility to export references e.g.~with Zotero. It is
+freely accesible but with a very limited number of graphs per month.
+While the number of citations can be viewed for as many articles as
+possible, the visualization function itself is in the free version
+limited to three graphs a month. Therefor it is less a tool to
+experiment with graphs, but more to visualize when already decided.
+Connected papers is a closed tool, whose results can change, especially
+when its database updates, which makes it recommandable rather for an
+initial exploration and visualization of the research topic.
+
+\textbf{Zotero} is a free and open source tool for the management of
+scientific references, fullfilling the criteria of accessability as well
+transparency. It offers a paid option for even more cloud storage.
+Zotero is quite flexible, offering tags, collections, notes, PDF
+annotation and group libraries for collaboration. Zotero has gathered a
+large and active community with many tutorials openly available. It
+offers plugins that make it compatible with tools like Word but sources
+and bibliographies can also be exported and then used.
+
+\textbf{Aiddata} is a development research lab, hosted by the University
+of Virginia. ``AidData's Global Chinese Development Finance Dataset,
+Version 3.0'' is openly accessible as a zip folder, which includes the
+data as an Excel file, making it easily readable for programms like R.
+It is further integrated into the University of Virginia and its
+``William \& Mary'' institution and quoted by other Universities and
+Journals, indicating a significant user community and popularity. The
+set of data itself appears to be very flexible because of its many
+categories and variables. Its open science approach, published at
+Github, using of TUFF 3.0 method, makes it trustworthy and transparent.
+
+Being free and open source, \textbf{R} is a very flexible tool for data
+visualization. Especially after having used Datawrapper for my Capsule,
+I can clearyly see that R is in many ways more flexible and adaptable to
+datasets. However, it requires some basic knowledge of coding and I
+could definitely see where my research was limited by my capactiy.\\
+If time is invested, there is a very large community for accessible
+learning, including CRAN, forums and tutorials such as datacamp, which
+explain the various packages that exist for almost every task. It
+integrates with Quarto, Git, Python as well as various other data
+formats. If scripted well, analyses can be followed step by step and
+verified by others.
+
+\textbf{Claude Sonnet 5.5, made by Anthropic} is an open AI with the
+possibility of paid plans for extended use. It is easily accessible
+through diverse languages and does not require any knowledge in coding.
+It has a growing user community for writing, coding, analysis and more.
+It is highly comatible with other tools, as different formats like pdfs,
+png, excel and more can be uploaded into Claude, who then can help
+explaining problems and discuss possible next steps. In this project
+Claude aided with R to explain error messages or improve the
+visualization, as documeted. Claude is extremely flexible but its
+outputs, including its references, need to be verified. Also with Claude
+being a closed mode, answers vary between runs. This is why prompts and
+outputs should be understood before copying them and for a scientific
+use, every step should be well documented.
+
+\section{6. Bibliography}\label{bibliography}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-abb_road_2021}
+Abb, Pascal, Robert Swaine, and Ilya Jones. 2021. \emph{Road to {Peace}
+or {Bone} of {Contention}? {The} {Impact} of the {Belt} and {Road}
+{Initiative} on {Conflict} {States}}. Vol. 1. {PRIF} {Reports}.
+Hessische Stiftung Friedens- und Konfliktforschung.
+
+\bibitem[\citeproctext]{ref-bu_chinese_2015}
+Bu, Qingxiu. 2015. {``Chinese {Multinational} {Companies} in {Africa}:
+{The} {Human} {Rights} {Discourse}.''} \emph{African Journal of Legal
+Studies} 8 (June): 33--86.
+\url{https://doi.org/10.1163/17087384-12342061}.
+
+\bibitem[\citeproctext]{ref-carmody_debt_2022}
+Carmody, Pádraig, Tim Zajontz, and Ricardo Reboredo. 2022. {``From
+{`Debt Diplomacy'} to Donorship? {China}'s Changing Role in Global
+Development.''} \emph{Global Political Economy} 1 (August): 198--217.
+\url{https://doi.org/10.1332/UZHW7185}.
+
+\end{CSLReferences}
+
+\subsection{Dataset}\label{dataset}
+
+Custer, S., Dreher, A., Elston, T.B., Escobar, B., Fedorochko, R.,
+Fuchs, A., Ghose, S., Lin, J., Malik, A., Parks, B.C., Solomon, K.,
+Strange, A., Tierney, M.J., Vlasto, L., Walsh, K., Wang, F., Zaleski,
+L., and Zhang, S. 2023. Tracking Chinese Development Finance: An
+Application of AidData's TUFF 3.0 Methodology. Williamsburg, VA: AidData
+at William \& Mary.
+
+\section{7. Annexe: First attempt}\label{annexe-first-attempt}
+
+\subsection{Note}\label{note}
+
+The Annexe is not fully developped and just contains the first dataset I
+used, which I realized did not provide me with the results I was looking
+for (at least not with my set of skills in R). It Contains cropped parts
+of chapters 2, 3 and 4.
+
+\subsection{Data Collection}\label{data-collection}
+
+I use the database Factiva for my research, which redirects me to
+\textbf{ProQuest}. It is a very huge database, which is a good indicator
+for the reliability of my research. With a student's account that is
+connected to the Université Laval, the plattform allows me to download
+my research, once completed. I decide to search ``China AND Yemen AND
+investment'', to follow Chinese investments in Yemen. I limit the search
+for the dates 2013-01-01 - 2026-12-06. I start in 2013 because the BRI
+was initiated in that year. Also, I select that I only want to be shown
+``Dépêches d'agence de presse''. ProQuest provides me with 420 entries.
+I select them all and let ProQuest export them in an excel table for me.
+
+\subsection{Problems with the chosen
+dataset}\label{problems-with-the-chosen-dataset}
+
+The biggest problem is my lacking skills in R for conducting key word
+searches, especially in pdf formats, as the articles' abstract were only
+included in the pdf, not in the excel version provided by ProQuest.
+Claude offered me various options of conducting the research but I was
+not able to verify each step in the limited time of the project.
+Additionally, as seen regarding the data, they were not able to answer
+my research question and hipothesis, which I did not which to change and
+impact the \emph{integrity} of the research. First not all articles were
+necessarily about Chinas investment in Yemen but might connect these
+words differently. Second all articles were from a Western perspective,
+biasing research.
+
+\subsection{Analysis and
+visulatisation}\label{analysis-and-visulatisation}
+
+The data were analysed and visualised in \textbf{R}. With the glimpse
+funnction, I observe my datasets and am curious to filter for : the
+years in which most authors wrote about the topic, the place: from which
+countries are my data? Does this bring a bias? And lastly, the titles
+would provide interesting material for a key word search: what aspects
+of Sino-Yemini relations were interesting to authors? For more details
+see \texttt{projet\_session/attempt\_1}.
+
+\subsection{Discussion}\label{discussion-1}
+
+\textbf{ProQuest} is a commercial plattform, available through a library
+subscription, which is usually given for university students. It is
+quite popular and its vast datasets can be used for academic as well as
+university papers, providing newspaper archives and historical
+databases. Datasets can be exported to Zotero and other reference
+managers or, if more extensive, downloaded as excel and pdf. It is based
+on proprietary search algorithms and licensed content, making it not
+completely transparent. ProQuest offers a strong advanced search and
+filters.
+
+
+
+
+\end{document}
