@@ -225,8 +225,15 @@
 
 
 \title{Research Project}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Chinese investment intents in Yemen}
 \author{Sarah Leitte}
-\date{December 6, 2026}
+\date{December 11, 2026}
 \begin{document}
 \maketitle
 

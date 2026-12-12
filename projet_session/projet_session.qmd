@@ -1,8 +1,9 @@
 ---
 title: Research Project
-date: 12/06/2026 
-date-modified: 12/11/2026 
+subtitle: Chinese investment intents in Yemen
+date: 12/11/2026 
 author: Sarah Leitte
+affiliation: Université Laval, Outils numériques en sciences sociales
 bibliography: bibliography_zotero.bib
 date-format: long
 lang: en
